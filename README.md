@@ -31,18 +31,25 @@ npm test
 
 The tests in `tests/e2e/` cover the homepage and ClinicalTrials.gov search
 workflow. Search actions and study detail assertions are organized in page
-objects under `pages/`. Import `test` from `tests/fixtures/test.js` and wrap
-each test action in `step('Step name', async () => { ... })` to save a full-page
-screenshot after the step. Screenshots are written to the test's `test-results`
-output folder, including when a step fails.
+objects under `pages/`. Search test terms are loaded from
+`tests/test-data/search-terms.csv`; add one term per row under the `searchTerm`
+header to generate UI search, pagination, API comparison, and CSV export tests
+for additional searches. Each API comparison verifies the first 10 results'
+NCT IDs and titles against the ClinicalTrials.gov study API. The export test
+checks the CSV download response for the top 10 results. Import `test` from
+`tests/fixtures/test.js` and wrap each test action in
+`step('Step name', async () => { ... })` to save a full-page screenshot after
+the step. Screenshots are written to the test's `test-results` output folder,
+including when a step fails.
 
 Useful commands: `npm run test:ui`, `npm run test:headed`, and
 `npm run test:report`.
 
 ## Allure reports
 
-The test run writes Allure result data to `allure-results/` alongside the
-Playwright HTML report. Run the tests and open an interactive Allure report:
+Each Playwright run clears `allure-results/` first so the Allure report only
+contains results from the latest run. Run the tests and open an interactive
+Allure report:
 
 ```powershell
 npm test

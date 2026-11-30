@@ -7,7 +7,9 @@ class SearchPage {
     this.resultSummary = page.getByRole('button', {
       name: /Search Details: Viewing/,
     });
-    this.firstStudyLink = page.locator('a[href^="/study/NCT"]').first();
+    this.searchResultCards = page.locator('.search-card');
+    this.firstSearchResult = this.searchResultCards.first();
+    this.firstStudyLink = this.firstSearchResult.locator('a.hit-card-title');
     this.nextPageButton = page.getByRole('button', { name: 'Next page' });
     this.searchTerm = '';
   }
@@ -49,9 +51,89 @@ class SearchPage {
   }
 
   async openFirstStudy() {
-    await expect(this.firstStudyLink).toBeVisible();
+    const study = await this.getFirstStudyResult();
+
     await this.firstStudyLink.click();
     await expect(this.page).toHaveURL(/\/study\/NCT\d+/);
+    return study.studyId;
+  }
+
+  async getFirstStudyResult() {
+    const [study] = await this.getFirstStudyResults(1);
+    return study;
+  }
+
+  async getFirstStudyResults(limit) {
+    const resultCount = await this.searchResultCards.count();
+    expect(resultCount, `Expected at least ${limit} visible search results`).toBeGreaterThanOrEqual(
+      limit,
+    );
+
+    const studies = [];
+    for (let index = 0; index < limit; index += 1) {
+      const studyLink = this.searchResultCards.nth(index).locator('a.hit-card-title');
+      await expect(studyLink).toBeVisible();
+      const studyHref = await studyLink.getAttribute('href');
+      const studyId = studyHref && studyHref.match(/NCT\d+/)?.[0];
+      const title = (await studyLink.innerText()).trim();
+
+      if (!studyId) {
+        throw new Error(
+          `Could not read the NCT identifier from search result ${index + 1}: "${studyHref}"`,
+        );
+      }
+
+      if (!title) {
+        throw new Error(`Could not read the title from search result ${index + 1}.`);
+      }
+
+      studies.push({ studyId, title });
+    }
+
+    return studies;
+  }
+
+  async exportTopResultsAsCsv() {
+    const downloadButton = this.page.locator('button[title="Download"]');
+    await expect(downloadButton).toBeVisible();
+    await downloadButton.evaluate((button) => button.click());
+
+    const downloadDialog = this.page.getByRole('dialog', {
+      name: 'What would you like to download?',
+    });
+    await expect(downloadDialog).toHaveClass(/is-visible/);
+    const csvFormat = downloadDialog.locator('input[type="radio"][value="csv"]');
+    await csvFormat.evaluate((input) => input.click());
+    await expect(csvFormat).toBeChecked();
+    const topResults = downloadDialog.locator('input[type="radio"][value="top"]');
+    await topResults.evaluate((input) => input.click());
+    await expect(topResults).toBeChecked();
+    await expect(downloadDialog.locator('input[role="combobox"]')).toHaveValue('10');
+
+    await this.page.evaluate(() => {
+      window.__studyExportUrl = null;
+      document.addEventListener(
+        'click',
+        (event) => {
+          const target = event.target;
+          const link = target instanceof Element ? target.closest('a') : null;
+
+          if (link?.href.includes('/api/int/studies/download')) {
+            window.__studyExportUrl = link.href;
+          }
+        },
+        true,
+      );
+    });
+    await downloadDialog
+      .getByRole('button', { name: 'Download', exact: true })
+      .evaluate((button) => button.click());
+    const exportUrl = await this.page.evaluate(() => window.__studyExportUrl);
+    if (!exportUrl) {
+      throw new Error('The CSV export did not create a ClinicalTrials.gov study download link.');
+    }
+
+    return exportUrl;
   }
 
   async goToNextPage() {

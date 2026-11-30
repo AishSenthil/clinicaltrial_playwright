@@ -7,9 +7,9 @@ class StudyDetailsPage {
     this.studyTitle = this.main.getByRole('heading').first();
   }
 
-  async validateStudyDetails() {
+  async validateStudyDetails(expectedStudyId) {
     await expect(this.studyTitle).toBeVisible();
-    await expect(this.main).toContainText(/ClinicalTrials\.gov ID NCT\d+/);
+    await expect(this.main).toContainText(`ClinicalTrials.gov ID ${expectedStudyId}`);
     await expect(this.main).toContainText(/Sponsor\s+\S+/);
   }
 
