@@ -6,9 +6,9 @@ Playwright automation for clinical trial workflows, using JavaScript.
 
 ```text
 .
-|-- pages/             # Page objects for application screens
+|-- pages/             # Search and study-details page objects
 |-- tests/
-|   |-- e2e/            # End-to-end test specifications
+|   |-- e2e/            # Homepage and search end-to-end tests
 |   |-- fixtures/       # Shared Playwright fixtures
 |   `-- test-data/      # Test input data
 `-- playwright.config.js
@@ -29,13 +29,12 @@ Run the suite against the configured ClinicalTrials.gov base URL:
 npm test
 ```
 
-The starter test in `tests/e2e/home.spec.js` checks that the homepage responds
-with a successful HTTP status. Add clinical-trial workflow specifications under
-`tests/e2e/`, shared fixtures under `tests/fixtures/`, and page objects under
-`pages/`. Import `test` from `tests/fixtures/test.js` and wrap each test action
-in `step('Step name', async () => { ... })` to save a full-page screenshot after
-the step. Screenshots are written to the test's `test-results` output folder,
-including when a step fails.
+The tests in `tests/e2e/` cover the homepage and ClinicalTrials.gov search
+workflow. Search actions and study detail assertions are organized in page
+objects under `pages/`. Import `test` from `tests/fixtures/test.js` and wrap
+each test action in `step('Step name', async () => { ... })` to save a full-page
+screenshot after the step. Screenshots are written to the test's `test-results`
+output folder, including when a step fails.
 
 Useful commands: `npm run test:ui`, `npm run test:headed`, and
 `npm run test:report`.
