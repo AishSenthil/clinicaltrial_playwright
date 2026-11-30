@@ -7,9 +7,13 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "test:allure": "allure serve allure-results",
+    "report:allure": "allure generate allure-results --clean"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.1"
+    "@playwright/test": "^1.56.1",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0"
   }
 }

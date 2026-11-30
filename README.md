@@ -39,3 +39,16 @@ including when a step fails.
 
 Useful commands: `npm run test:ui`, `npm run test:headed`, and
 `npm run test:report`.
+
+## Allure reports
+
+The test run writes Allure result data to `allure-results/` alongside the
+Playwright HTML report. Run the tests and open an interactive Allure report:
+
+```powershell
+npm test
+npm run test:allure
+```
+
+To generate a static report in `allure-report/` instead, run
+`npm run report:allure`, then open it with `npx allure open allure-report`.
