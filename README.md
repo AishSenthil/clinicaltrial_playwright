@@ -45,6 +45,14 @@ including when a step fails.
 Useful commands: `npm run test:ui`, `npm run test:headed`, and
 `npm run test:report`.
 
+Accessibility checks use axe-core on the homepage and search results page:
+
+```powershell
+npx playwright test tests/e2e/accessibility.spec.js
+```
+
+The checks cover WCAG 2.0 A/AA, WCAG 2.1 A/AA, and WCAG 2.2 AA rules.
+
 ## Allure reports
 
 Each Playwright run clears `allure-results/` first so the Allure report only
