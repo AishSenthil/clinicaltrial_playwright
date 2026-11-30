@@ -1,73 +1,239 @@
-# clinicaltrial_playwright
+# Clinical Trials Playwright Automation Framework
 
-Playwright automation for clinical trial workflows, using JavaScript.
+A Playwright-based automation framework developed to validate critical workflows on ClinicalTrials.gov using modern quality engineering practices.
 
-## Project structure
+The project demonstrates UI automation, API validation, accessibility testing, data-driven execution, export verification, and CI/CD integration through GitHub Actions.
 
-```text
-.
-|-- pages/             # Search and study-details page objects
-|-- tests/
-|   |-- e2e/            # Homepage and search end-to-end tests
-|   |-- fixtures/       # Shared Playwright fixtures
-|   `-- test-data/      # Test input data
-`-- playwright.config.js
+---
+
+## Project Objectives
+
+This framework was built to:
+
+- Automate key ClinicalTrials.gov user journeys
+- Validate search and filtering functionality
+- Verify study information accuracy
+- Compare UI data against backend API responses
+- Validate CSV export functionality
+- Perform accessibility checks
+- Demonstrate maintainable Playwright framework design
+
+---
+
+## Technology Stack
+
+- Playwright
+- JavaScript
+- Node.js
+- GitHub Actions
+- Axe-Core Accessibility Testing
+
+---
+
+## Framework Design
+
+```
+Test Data (CSV)
+        |
+        v
+   Test Specs
+        |
+        v
+  Page Objects
+        |
+        v
+ ClinicalTrials UI
+        |
+        +------------+
+                     |
+                     v
+             ClinicalTrials API
 ```
 
-## Getting started
+---
 
-Install dependencies and the Chromium browser:
+## Folder Structure
+
+```text
+clinicaltrial_playwright
+│
+├── pages/
+│   ├── search-page.js
+│   └── study-details-page.js
+│
+├── tests/
+│   ├── e2e/
+│   ├── fixtures/
+│   └── test-data/
+│
+├── playwright-report/
+│
+├── global-setup.js
+├── playwright.config.js
+└── README.md
+```
+
+---
+
+## Key Features
+
+### Data-Driven Testing
+
+Search terms are maintained externally through CSV files and dynamically executed by the test suite.
+
+### Page Object Model
+
+Reusable page objects encapsulate page interactions and locator strategies.
+
+### API + UI Validation
+
+UI search results are validated against ClinicalTrials.gov API responses to ensure data consistency.
+
+Example validations:
+
+- Study ID verification
+- Study title verification
+- API response validation
+
+### Accessibility Testing
+
+Accessibility scans are executed using Axe-Core to identify common WCAG compliance issues.
+
+### Export Validation
+
+CSV export functionality is validated by verifying:
+
+- Response status
+- Content type
+- Download metadata
+- Exported record count
+
+### GitHub Actions CI/CD
+
+Automated execution is configured through GitHub Actions to support continuous testing.
+
+---
+
+## Test Coverage
+
+### Search Validation
+
+- Search for clinical conditions
+- Validate results are returned
+- Verify search result counts
+
+### Recruitment Status Filtering
+
+- Apply recruiting filter
+- Validate returned studies
+
+### Study Details Validation
+
+- Open study details
+- Validate study identifiers
+- Verify sponsor information
+
+### Pagination Validation
+
+- Navigate through result pages
+- Verify page transitions
+
+### API Validation
+
+- Compare UI results with API responses
+- Validate study title consistency
+- Validate NCT identifiers
+
+### Export Validation
+
+- Export top results
+- Validate generated CSV content
+
+### Accessibility Validation
+
+- Home page accessibility scan
+- Search result page accessibility scan
+- Study details page accessibility scan
+
+---
+
+## Sample Business Validation
+
+Instead of validating only page rendering:
+
+```javascript
+expect(resultsVisible).toBeTruthy();
+```
+
+The framework validates actual business outcomes:
+
+```javascript
+expect(resultCount).toBeGreaterThan(0);
+
+expect(apiStudy.protocolSection.identificationModule.nctId)
+  .toBe(uiStudy.studyId);
+```
+
+---
+
+## Running Tests
+
+Install dependencies:
 
 ```bash
 npm install
-npx playwright install chromium
 ```
 
-Run the suite against the configured ClinicalTrials.gov base URL:
+Execute all tests:
 
-```powershell
-npm test
+```bash
+npx playwright test
 ```
 
-The tests in `tests/e2e/` cover the homepage and ClinicalTrials.gov search
-workflow. Search actions and study detail assertions are organized in page
-objects under `pages/`. Search test terms are loaded from
-`tests/test-data/search-terms.csv`; add one term per row under the `searchTerm`
-header to generate UI search, pagination, API comparison, and CSV export tests
-for additional searches. Each API comparison verifies the first 10 results'
-NCT IDs and titles against the ClinicalTrials.gov study API. The export test
-checks the CSV download response for the top 10 results. Import `test` from
-`tests/fixtures/test.js` and wrap each test action in
-`step('Step name', async () => { ... })` to save a full-page screenshot after
-the step. Screenshots are written to the test's `test-results` output folder,
-including when a step fails.
+Execute in headed mode:
 
-Useful commands: `npm run test:ui`, `npm run test:headed`, and
-`npm run test:report`.
-
-Accessibility checks use axe-core on the homepage and search results page:
-
-```powershell
-npx playwright test tests/e2e/accessibility.spec.js
+```bash
+npx playwright test --headed
 ```
 
-The checks cover WCAG 2.0 A/AA, WCAG 2.1 A/AA, and WCAG 2.2 AA rules.
+Open HTML report:
 
-## Allure reports
-
-Each Playwright run clears `allure-results/` first so the Allure report only
-contains results from the latest run. Run the tests and open an interactive
-Allure report:
-
-```powershell
-npm test
-npm run test:allure
+```bash
+npx playwright show-report
 ```
 
-To generate a static report in `allure-report/` instead, run
-`npm run report:allure`, then open it with `npx allure open allure-report`.
-On pushes and manually dispatched runs, the GitHub Actions workflow publishes
-the generated report to GitHub Pages and adds a direct link to the run summary.
-Pull request runs keep the report as a downloadable artifact. Enable GitHub
-Pages with GitHub Actions as the build and deployment source in the repository
-settings.
+---
+
+## CI/CD
+
+Tests are automatically executed through GitHub Actions.
+
+Workflow includes:
+
+- Dependency installation
+- Playwright execution
+- Test reporting
+- Artifact generation
+
+---
+
+## Future Enhancements
+
+- Negative test scenarios
+- Test tagging (Smoke / Regression)
+- Enhanced reporting dashboards
+- Performance validation
+- Visual regression testing
+
+---
+
+## Learning Outcomes
+
+This project focuses on quality engineering principles beyond UI automation, including:
+
+- Test architecture
+- Data-driven execution
+- API and UI consistency validation
+- Accessibility testing
+- CI/CD integration
+- Maintainable Playwright framework design
