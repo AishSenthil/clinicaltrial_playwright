@@ -66,3 +66,8 @@ npm run test:allure
 
 To generate a static report in `allure-report/` instead, run
 `npm run report:allure`, then open it with `npx allure open allure-report`.
+On pushes and manually dispatched runs, the GitHub Actions workflow publishes
+the generated report to GitHub Pages and adds a direct link to the run summary.
+Pull request runs keep the report as a downloadable artifact. Enable GitHub
+Pages with GitHub Actions as the build and deployment source in the repository
+settings.
