@@ -95,9 +95,16 @@ Example validations:
 - Study title verification
 - API response validation
 
+<p align="center">
+  <img src="docs/images/api_ui_validation.png" width="900">
+</p>
+
 ### Accessibility Testing
 
 Accessibility scans are executed using Axe-Core to identify common WCAG compliance issues.
+<p align="center">
+  <img src="docs/images/accessibility_failure.png" width="900">
+</p>
 
 ### Export Validation
 
@@ -111,6 +118,10 @@ CSV export functionality is validated by verifying:
 ### GitHub Actions CI/CD
 
 Automated execution is configured through GitHub Actions to support continuous testing.
+
+<p align="center">
+  <img src="docs/images/github_actions.png" width="900">
+</p>
 
 ---
 
@@ -213,6 +224,21 @@ Open HTML report:
 ```bash
 npx playwright show-report
 ```
+<p align="center">
+  <img src="docs/images/playwright_report1.png" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/images/playwright_report2.png" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/images/allure_report1.png" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/images/allure_report2.png" width="900">
+</p>
 
 ---
 

@@ -108,6 +108,30 @@ for (const searchTerm of searchTerms) {
 
         const apiStudy = await response.json();
         const identification = apiStudy.protocolSection?.identificationModule;
+        const apiValues = {
+          nctId: identification?.nctId,
+          briefTitle: identification?.briefTitle,
+        };
+        const comparisonPassed =
+          apiValues.nctId === uiStudy.studyId &&
+          apiValues.briefTitle?.trim() === uiStudy.title;
+        const formatTitle = (title) =>
+          title && title.length > 30 ? `${title.slice(0, 27)}...` : title || 'N/A';
+        const separator = '='.repeat(36);
+        const validationLog = [
+          separator,
+          `Study Validation #${index + 1}`,
+          separator,
+          `${'UI Study ID'.padEnd(19)}: ${uiStudy.studyId}`,
+          `${'API Study ID'.padEnd(19)}: ${apiValues.nctId || 'N/A'}`,
+          '',
+          `${'UI Title'.padEnd(19)}: ${formatTitle(uiStudy.title)}`,
+          `${'API Title'.padEnd(19)}: ${formatTitle(apiValues.briefTitle)}`,
+          '',
+          `${'Validation Result'.padEnd(19)}: ${comparisonPassed ? 'PASS' : 'FAIL'}`,
+          separator,
+        ].join('\n');
+        console.log(validationLog);
 
         expect(
           identification,
