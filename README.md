@@ -58,7 +58,7 @@ Validates that study information displayed in the UI matches backend API respons
 - Business-level data validation
 
 <p align="center">
-  <img src="docs/images/api_ui_validation.png" width="900">
+  <img src="docs/images/api-ui_validation.png" width="900">
 </p>
 
 ---
