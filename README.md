@@ -2,21 +2,17 @@
 
 A Playwright-based automation framework developed to validate critical workflows on ClinicalTrials.gov using modern quality engineering practices.
 
-The project demonstrates UI automation, API validation, accessibility testing, data-driven execution, export verification, and CI/CD integration through GitHub Actions.
+## Highlights
 
----
-
-## Project Objectives
-
-This framework was built to:
-
-- Automate key ClinicalTrials.gov user journeys
-- Validate search and filtering functionality
-- Verify study information accuracy
-- Compare UI data against backend API responses
-- Validate CSV export functionality
-- Perform accessibility checks
-- Demonstrate maintainable Playwright framework design
+- UI Automation
+- API + UI Validation
+- Accessibility Testing (Axe-Core)
+- CSV Export Validation
+- GitHub Actions CI/CD
+- Playwright Reporting
+- Allure Reporting
+- Page Object Model
+- Data-Driven Testing
 
 ---
 
@@ -26,98 +22,69 @@ This framework was built to:
 - JavaScript
 - Node.js
 - GitHub Actions
-- Axe-Core Accessibility Testing
+- Axe-Core
+- Allure
 
 ---
 
-## Framework Design
-
-```
-Test Data (CSV)
-        |
-        v
-   Test Specs
-        |
-        v
-  Page Objects
-        |
-        v
- ClinicalTrials UI
-        |
-        +------------+
-                     |
-                     v
-             ClinicalTrials API
-```
-
----
-
-## Folder Structure
+## Framework Architecture
 
 ```text
-clinicaltrial_playwright
-│
-├── pages/
-│   ├── search-page.js
-│   └── study-details-page.js
-│
-├── tests/
-│   ├── e2e/
-│   ├── fixtures/
-│   └── test-data/
-│
-├── playwright-report/
-│
-├── global-setup.js
-├── playwright.config.js
-└── README.md
+CSV Test Data
+      |
+      v
+ Test Specs
+      |
+      v
+ Page Objects
+      |
+      v
+ClinicalTrials UI
+      |
+      v
+ClinicalTrials API
 ```
 
 ---
 
 ## Key Features
 
-### Data-Driven Testing
-
-Search terms are maintained externally through CSV files and dynamically executed by the test suite.
-
-### Page Object Model
-
-Reusable page objects encapsulate page interactions and locator strategies.
-
 ### API + UI Validation
 
-UI search results are validated against ClinicalTrials.gov API responses to ensure data consistency.
-
-Example validations:
+Validates that study information displayed in the UI matches backend API responses.
 
 - Study ID verification
-- Study title verification
-- API response validation
+- Study Title verification
+- Business-level data validation
 
 <p align="center">
   <img src="docs/images/api_ui_validation.png" width="900">
 </p>
 
+---
+
 ### Accessibility Testing
 
-Accessibility scans are executed using Axe-Core to identify common WCAG compliance issues.
+Accessibility scans are executed using Axe-Core to identify WCAG compliance issues.
+
+- Color contrast validation
+- Accessible label validation
+- Alternative text checks
+- Interactive element validation
+
 <p align="center">
   <img src="docs/images/accessibility_failure.png" width="900">
 </p>
 
-### Export Validation
-
-CSV export functionality is validated by verifying:
-
-- Response status
-- Content type
-- Download metadata
-- Exported record count
+---
 
 ### GitHub Actions CI/CD
 
-Automated execution is configured through GitHub Actions to support continuous testing.
+Automated execution and reporting pipeline.
+
+- Automated Playwright execution
+- Report publishing
+- Artifact generation
 
 <p align="center">
   <img src="docs/images/github_actions.png" width="900">
@@ -125,105 +92,10 @@ Automated execution is configured through GitHub Actions to support continuous t
 
 ---
 
-## Test Coverage
+### Playwright Reporting
 
-### Search Validation
+Detailed execution reports with screenshots and diagnostics.
 
-- Search for clinical conditions
-- Validate results are returned
-- Verify search result counts
-
-### Recruitment Status Filtering
-
-- Apply recruiting filter
-- Validate returned studies
-
-### Study Details Validation
-
-- Open study details
-- Validate study identifiers
-- Verify sponsor information
-
-### Pagination Validation
-
-- Navigate through result pages
-- Verify page transitions
-
-### API Validation
-
-- Compare UI results with API responses
-- Validate study title consistency
-- Validate NCT identifiers
-
-### Export Validation
-
-- Export top results
-- Validate generated CSV content
-
-### Accessibility Validation
-
-- Home page accessibility scan
-- Search result page accessibility scan
-- Study details page accessibility scan
-
----
-
-## Sample Business Validation
-
-Instead of validating only page rendering:
-
-```javascript
-expect(resultsVisible).toBeTruthy();
-```
-
-The framework validates actual business outcomes:
-
-```javascript
-expect(resultCount).toBeGreaterThan(0);
-
-expect(apiStudy.protocolSection.identificationModule.nctId)
-  .toBe(uiStudy.studyId);
-```
-
----
-
-## Running Tests
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the standard suite (excluding accessibility scans):
-
-```bash
-npm test
-```
-
-Run the accessibility scans separately:
-
-```bash
-npm run test:accessibility
-```
-
-Run the complete suite, including accessibility scans:
-
-```bash
-npm run test:all
-```
-
-Execute in headed mode:
-
-```bash
-npm run test:headed
-```
-
-Open HTML report:
-
-```bash
-npx playwright show-report
-```
 <p align="center">
   <img src="docs/images/playwright_report1.png" width="900">
 </p>
@@ -231,6 +103,12 @@ npx playwright show-report
 <p align="center">
   <img src="docs/images/playwright_report2.png" width="900">
 </p>
+
+---
+
+### Allure Reporting
+
+Advanced execution analytics and reporting dashboard.
 
 <p align="center">
   <img src="docs/images/allure_report1.png" width="900">
@@ -242,36 +120,72 @@ npx playwright show-report
 
 ---
 
+## Test Coverage
+
+### Functional Validation
+
+- Search workflows
+- Recruitment filtering
+- Study detail verification
+- Pagination validation
+
+### API Validation
+
+- UI vs API consistency checks
+- NCT Identifier validation
+- Study title validation
+
+### Accessibility Validation
+
+- Homepage scan
+- Search results scan
+- Study details scan
+
+### Export Validation
+
+- CSV download validation
+- File metadata verification
+
+---
+
+## Running Tests
+
+```bash
+npm install
+
+npm test
+
+npm run test:accessibility
+
+npm run test:headed
+
+npx playwright show-report
+```
+
+---
+
 ## CI/CD
 
-Tests are automatically executed through GitHub Actions.
-
-Workflow includes:
-
-- Dependency installation
-- Playwright execution
-- Test reporting
-- Artifact generation
+The test suite executes automatically through GitHub Actions and publishes execution reports.
 
 ---
 
 ## Future Enhancements
 
-- Negative test scenarios
-- Test tagging (Smoke / Regression)
-- Enhanced reporting dashboards
-- Performance validation
+- Smoke/Regression tagging
+- Negative testing scenarios
 - Visual regression testing
+- Performance validation
 
 ---
 
 ## Learning Outcomes
 
-This project focuses on quality engineering principles beyond UI automation, including:
+This project demonstrates:
 
 - Test architecture
-- Data-driven execution
 - API and UI consistency validation
 - Accessibility testing
 - CI/CD integration
+- Data-driven execution
 - Maintainable Playwright framework design
