@@ -126,7 +126,7 @@ for (const searchTerm of searchTerms) {
 
   test(`export top 10 ${searchTerm} results as CSV`, async ({ page, step }) => {
     const searchPage = new SearchPage(page);
-    let exportUrl;
+    let download;
     let exportedCsv;
 
     await step(`Search for ${searchTerm}`, async () => {
@@ -134,27 +134,20 @@ for (const searchTerm of searchTerms) {
     });
 
     await step('Export the top 10 results as CSV', async () => {
-      exportUrl = await searchPage.exportTopResultsAsCsv();
-      expect(exportUrl).toContain('/api/int/studies/download?');
+      download = await searchPage.exportTopResultsAsCsv();
+      expect(download.url()).toContain('/api/int/studies/download?');
+      expect(download.suggestedFilename()).toMatch(/\.csv$/i);
     });
 
     await step('Verify the CSV export response', async () => {
-      const exportResponse = await page.evaluate(async (url) => {
-        const response = await fetch(url);
-        return {
-          ok: response.ok,
-          contentType: response.headers.get('content-type'),
-          contentDisposition: response.headers.get('content-disposition'),
-          body: await response.text(),
-        };
-      }, exportUrl);
-      expect(exportResponse.ok).toBe(true);
-      expect(exportResponse.contentType).toContain('text/csv');
-      expect(exportResponse.contentDisposition).toMatch(/filename=.*\.csv/i);
-      exportedCsv = exportResponse.body;
+      const exportResponse = await page.request.get(download.url());
+      expect(exportResponse.ok()).toBe(true);
+      expect(exportResponse.headers()['content-type']).toContain('text/csv');
+      expect(exportResponse.headers()['content-disposition']).toMatch(/filename=.*\.csv/i);
     });
 
-    await step('Verify the CSV contains the exported studies', async () => {
+    await step('Verify the downloaded CSV contains the exported studies', async () => {
+      exportedCsv = readFileSync(await download.path(), 'utf8');
       expect(exportedCsv).toContain('NCT Number');
       const rows = exportedCsv.trim().split(/\r?\n/);
       expect(rows.length).toBe(11);

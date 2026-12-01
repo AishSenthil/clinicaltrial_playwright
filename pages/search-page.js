@@ -96,7 +96,7 @@ class SearchPage {
   async exportTopResultsAsCsv() {
     const downloadButton = this.page.locator('button[title="Download"]');
     await expect(downloadButton).toBeVisible();
-    await downloadButton.evaluate((button) => button.click());
+    await downloadButton.click();
 
     const downloadDialog = this.page.getByRole('dialog', {
       name: 'What would you like to download?',
@@ -110,30 +110,9 @@ class SearchPage {
     await expect(topResults).toBeChecked();
     await expect(downloadDialog.locator('input[role="combobox"]')).toHaveValue('10');
 
-    await this.page.evaluate(() => {
-      window.__studyExportUrl = null;
-      document.addEventListener(
-        'click',
-        (event) => {
-          const target = event.target;
-          const link = target instanceof Element ? target.closest('a') : null;
-
-          if (link?.href.includes('/api/int/studies/download')) {
-            window.__studyExportUrl = link.href;
-          }
-        },
-        true,
-      );
-    });
-    await downloadDialog
-      .getByRole('button', { name: 'Download', exact: true })
-      .evaluate((button) => button.click());
-    const exportUrl = await this.page.evaluate(() => window.__studyExportUrl);
-    if (!exportUrl) {
-      throw new Error('The CSV export did not create a ClinicalTrials.gov study download link.');
-    }
-
-    return exportUrl;
+    const downloadPromise = this.page.waitForEvent('download');
+    await downloadDialog.getByRole('button', { name: 'Download', exact: true }).click();
+    return downloadPromise;
   }
 
   async goToNextPage() {
