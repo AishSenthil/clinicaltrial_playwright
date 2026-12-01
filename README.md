@@ -184,16 +184,28 @@ Install dependencies:
 npm install
 ```
 
-Execute all tests:
+Run the standard suite (excluding accessibility scans):
 
 ```bash
-npx playwright test
+npm test
+```
+
+Run the accessibility scans separately:
+
+```bash
+npm run test:accessibility
+```
+
+Run the complete suite, including accessibility scans:
+
+```bash
+npm run test:all
 ```
 
 Execute in headed mode:
 
 ```bash
-npx playwright test --headed
+npm run test:headed
 ```
 
 Open HTML report:
